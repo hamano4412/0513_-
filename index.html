@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>オセロ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>オセロ</h1>
+  </header>
+
+  <main class="app-main">
+    <section class="controls" aria-label="ゲーム設定">
+      <fieldset class="control-group">
+        <legend>対戦モード</legend>
+        <label><input type="radio" name="mode" value="cpu" checked /> vs COM</label>
+        <label><input type="radio" name="mode" value="human" /> vs 人</label>
+      </fieldset>
+
+      <fieldset class="control-group" id="cpu-options">
+        <legend>COMの強さ</legend>
+        <label><input type="radio" name="difficulty" value="elementary" /> 小学生</label>
+        <label><input type="radio" name="difficulty" value="middle" checked /> 中学生</label>
+        <label><input type="radio" name="difficulty" value="high" /> 高校生</label>
+        <label><input type="radio" name="difficulty" value="doctor" /> 博士</label>
+      </fieldset>
+
+      <fieldset class="control-group" id="color-options">
+        <legend>あなたの色</legend>
+        <label><input type="radio" name="player-color" value="black" checked /> 黒（先手）</label>
+        <label><input type="radio" name="player-color" value="white" /> 白（後手）</label>
+      </fieldset>
+
+      <button id="reset-button" type="button" class="primary-button">対局開始 / リセット</button>
+    </section>
+
+    <section class="game-area" aria-label="盤面">
+      <div class="status-bar">
+        <div class="score" aria-label="スコア">
+          <span class="score-black"><span class="disc disc-black" aria-hidden="true"></span><span id="score-black">2</span></span>
+          <span class="score-white"><span class="disc disc-white" aria-hidden="true"></span><span id="score-white">2</span></span>
+        </div>
+        <div id="turn-indicator" class="turn-indicator">黒の番</div>
+      </div>
+
+      <div id="board" class="board" role="grid" aria-label="オセロ盤"></div>
+
+      <div id="message" class="message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

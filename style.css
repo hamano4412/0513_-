@@ -1,0 +1,229 @@
+/* style.css — 一般的なオセロゲーム風のスタイル */
+
+:root {
+  --board-bg: #1f7a3f;
+  --board-line: #0d3f1f;
+  --board-shadow: rgba(0, 0, 0, 0.4);
+  --cell-hover: rgba(255, 255, 255, 0.12);
+  --legal-marker: rgba(255, 255, 255, 0.35);
+  --disc-black: radial-gradient(circle at 35% 30%, #555 0%, #111 60%, #000 100%);
+  --disc-white: radial-gradient(circle at 35% 30%, #ffffff 0%, #d8d8d8 60%, #aaa 100%);
+  --bg: #f4efe6;
+  --panel-bg: #ffffff;
+  --text: #222;
+  --accent: #2b6cb0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-header {
+  text-align: center;
+  padding: 16px 8px 0;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.05em;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+@media (max-width: 760px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.controls {
+  background: var(--panel-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: fit-content;
+}
+
+.control-group {
+  border: 1px solid #e5e1d8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+.control-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.control-group.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.primary-button {
+  appearance: none;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.primary-button:hover { background: #2155a0; }
+.primary-button:active { transform: translateY(1px); }
+
+.game-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-bar {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.score {
+  display: flex;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.score-black, .score-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-black .disc, .score-white .disc {
+  width: 22px;
+  height: 22px;
+}
+
+.turn-indicator {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 6px 12px;
+  background: var(--panel-bg);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: min(92vw, 560px);
+  aspect-ratio: 1 / 1;
+  background: var(--board-bg);
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px var(--board-shadow);
+  gap: 2px;
+}
+
+.cell {
+  background: var(--board-bg);
+  border: 1px solid var(--board-line);
+  position: relative;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.cell.legal {
+  cursor: pointer;
+}
+
+.cell.legal::after {
+  content: "";
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--legal-marker);
+  transition: transform 0.1s ease;
+}
+
+.cell.legal:hover {
+  background: var(--cell-hover);
+}
+
+.cell.legal:hover::after {
+  transform: scale(1.2);
+}
+
+.disc {
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.disc-black { background: var(--disc-black); }
+.disc-white { background: var(--disc-white); }
+
+.disc.flipping {
+  animation: flip 0.3s ease;
+}
+
+@keyframes flip {
+  0%   { transform: rotateY(0deg) scale(1); }
+  50%  { transform: rotateY(90deg) scale(0.9); }
+  100% { transform: rotateY(0deg) scale(1); }
+}
+
+.message {
+  min-height: 28px;
+  font-size: 15px;
+  color: #555;
+  text-align: center;
+}
+
+.message.result {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
